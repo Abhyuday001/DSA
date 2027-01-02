@@ -2,31 +2,33 @@
  * LeetCode #40: Combination Sum II
  * Difficulty: Medium
  * Language: Cpp
- * Date: 2027-01-02T07:01:42.910Z
+ * Date: 2027-01-02T07:03:12.805Z
  */
 
 class Solution {
-    void backtrack(vector<vector<int>>& res, vector<int>& nums,
-                   vector<int>& temp, int k, int n, int s) {
-        if (temp.size() == k && n == 0) {
+    void backtrack(vector<vector<int>>& res, vector<int>& temp, int s,
+                   vector<int>& candidates, int t) {
+        if (t == 0) {
             res.push_back(temp);
             return;
         }
-        if (n < 0)
+        if (t < 0)
             return;
-        for (int i = s; i < nums.size(); ++i) {
-            temp.push_back(nums[i]);
-            backtrack(res, nums, temp, k, n - nums[i], i + 1);
+        for (int i = s; i < candidates.size(); ++i) {
+            if (i > s && candidates[i] == candidates[i - 1])
+                continue;
+            temp.push_back(candidates[i]);
+            backtrack(res, temp, i + 1, candidates, t - candidates[i]);
             temp.pop_back();
         }
     }
 
 public:
-    vector<vector<int>> combinationSum3(int k, int n) {
+    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
         vector<vector<int>> res;
-        vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
         vector<int> temp;
-        backtrack(res, nums, temp, k, n, 0);
+        sort(candidates.begin(), candidates.end());
+        backtrack(res, temp, 0, candidates, target);
         return res;
     }
 };
